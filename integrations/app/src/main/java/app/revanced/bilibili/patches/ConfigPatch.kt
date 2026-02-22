@@ -24,6 +24,7 @@ object ConfigPatch {
     private val alwaysDisabledAbKeys = arrayOf(
         "security_defend_enabled",                    // 禁用安全防御，LibBili#d(long,com.bilibili.nativelibrary.Rt)V 定期检查，会通过 java API 获取签名等信息
         "upper.auto_download_tag_mod",                // 禁止自动下载tag模块
+        "infra.ue.opt.brandsplash",                   // 禁用新版启动页 BRAND_SPLASH_OPT
     )
 
     @JvmStatic
@@ -62,6 +63,8 @@ object ConfigPatch {
         AbHook(Settings.DisableP2PUpload, false, "ijkplayer.p2p_hot_push", "ijkplayer.p2p_upload"),
         AbHook(Settings.PreferStableCdn, false, "ijkplayer.p2p_download"),
         AbHook(Settings.DisableWebViewNonOfficialAlert, false, "ff.webview.controller.switch_tips_whitelist"),
+        AbHook(Settings.ForceEnablePartitionFilter, true, "search.filter.category_show"),
+        AbHook(Settings.ForceOldComments, false, "comment.next_appearance", "comment.next_appearance_experiment_2", "comment.next_appearance_experiment_2_1", "comment.next_appearance_experiment_3", "comment.v3"),
     )
 
     @JvmStatic
